@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小说接龙 - 文学社创作活动</title>
+    <meta name="description" content="加入我们的创意小说接龙活动，一起续写精彩故事！">
+    
+    <!-- 微信分享优化 -->
+    <meta property="og:title" content="小说接龙 - 文学社创作活动">
+    <meta property="og:description" content="加入我们的创意小说接龙活动，一起续写精彩故事！">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Source+Serif+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 主标题区域 -->
+        <header class="header">
+            <h1 class="main-title">小说接龙</h1>
+            <p class="subtitle">文学社创意写作活动</p>
+        </header>
+
+        <!-- 小说内容展示区域 -->
+        <main class="novel-section">
+            <div class="novel-content" id="novelContent">
+                <!-- 故事标题 -->
+                <h2 class="story-title" id="storyTitle">未知的开始</h2>
+                
+                <!-- 故事段落容器 -->
+                <div class="paragraphs-container" id="paragraphsContainer">
+                    <!-- 初始故事段落会在这里显示 -->
+                </div>
+            </div>
+        </main>
+
+        <!-- 投稿表单区域 -->
+        <section class="submission-section">
+            <div class="submission-card">
+                <h3 class="card-title">续写故事</h3>
+                <form id="submissionForm">
+                    <div class="form-group">
+                        <label for="authorName" class="form-label">您的昵称</label>
+                        <input 
+                            type="text" 
+                            id="authorName" 
+                            name="authorName" 
+                            class="form-input" 
+                            placeholder="请输入您的昵称"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="storyContent" class="form-label">续写内容</label>
+                        <textarea 
+                            id="storyContent" 
+                            name="storyContent" 
+                            class="form-textarea" 
+                            placeholder="请在这里续写故事..."
+                            rows="5"
+                            maxlength="1000"
+                            required
+                        ></textarea>
+                        <div class="character-count">
+                            <span id="charCount">0</span>/1000
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span>提交续写</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 管理后台区域 -->
+        <section class="admin-section" id="adminSection" style="display: none;">
+            <div class="admin-card">
+                <div class="admin-header">
+                    <h3 class="card-title">管理后台</h3>
+                    <button id="adminToggle" class="admin-toggle">
+                        <i data-lucide="settings" class="icon"></i>
+                        <span>隐藏管理</span>
+                    </button>
+                </div>
+                
+                <div class="admin-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">总段落数：</span>
+                        <span class="stat-value" id="totalParagraphs">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">总字数：</span>
+                        <span class="stat-value" id="totalWords">0</span>
+                    </div>
+                </div>
+                
+                <div class="admin-list" id="adminList">
+                    <!-- 管理项目会在这里显示 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 管理员登录 -->
+        <div class="admin-login" id="adminLogin">
+            <button id="showAdmin" class="show-admin-btn">
+                <i data-lucide="shield" class="icon"></i>
+                <span>管理员</span>
+            </button>
+        </div>
+
+        <!-- 管理员登录模态框 -->
+        <div class="modal-overlay" id="modalOverlay" style="display: none;">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>管理员登录</h3>
+                    <button class="modal-close" id="modalClose">
+                        <i data-lucide="x" class="icon"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="adminPassword" class="form-label">管理员密码</label>
+                            <input 
+                                type="password" 
+                                id="adminPassword" 
+                                name="adminPassword" 
+                                class="form-input" 
+                                placeholder="请输入管理员密码"
+                                required
+                            >
+                        </div>
+                        <button type="submit" class="submit-btn login-btn">
+                            <span>登录</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 消息提示 -->
+        <div class="toast" id="toast" style="display: none;">
+            <div class="toast-content">
+                <i data-lucide="check-circle" class="toast-icon"></i>
+                <span class="toast-message" id="toastMessage"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
